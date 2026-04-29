@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>多 Agent 协同运营自动化系统</title>
+    <link rel="stylesheet" href="/assets/styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Multi-Agent Ops Automation</p>
+          <h1>多 Agent 协同运营自动化系统</h1>
+          <p class="hero-text">
+            从活动策略、内容策划、渠道自动化、合规审查到数据复盘，一次提交即可生成完整运营方案。
+          </p>
+        </div>
+        <div class="hero-card">
+          <div class="metric">
+            <span>Agent 角色</span>
+            <strong>5</strong>
+          </div>
+          <div class="metric">
+            <span>默认模板</span>
+            <strong>3</strong>
+          </div>
+          <div class="metric">
+            <span>输出内容</span>
+            <strong>策略 / 内容 / 渠道 / 风控 / 数据</strong>
+          </div>
+        </div>
+      </header>
+
+      <main class="layout">
+        <section class="panel form-panel">
+          <div class="panel-head">
+            <h2>活动输入</h2>
+            <button id="templateButton" class="secondary-button">加载模板</button>
+          </div>
+
+          <form id="workflowForm" class="form-grid">
+            <label>
+              活动名称
+              <input name="campaign_name" placeholder="例如：暑期增长计划" required />
+            </label>
+            <label>
+              运营目标
+              <input name="objective" placeholder="例如：提升高意向线索量" required />
+            </label>
+            <label>
+              推广产品
+              <input name="product" placeholder="例如：AI 编程训练营" required />
+            </label>
+            <label>
+              目标人群
+              <input name="audience" placeholder="例如：应届毕业生 / 企业管理员" required />
+            </label>
+            <label>
+              预算
+              <input name="budget" type="number" min="0" step="1000" required />
+            </label>
+            <label>
+              持续天数
+              <input name="duration_days" type="number" min="1" max="365" required />
+            </label>
+            <label class="wide">
+              渠道
+              <input
+                name="channels"
+                placeholder="用逗号分隔，例如：微信公众号,企业微信,短信"
+                required
+              />
+            </label>
+            <label class="wide">
+              传播语气
+              <input name="tone" placeholder="例如：专业、可信、增长导向" />
+            </label>
+            <label class="wide">
+              业务约束
+              <input
+                name="constraints"
+                placeholder="用逗号分隔，例如：不得夸大收益,需突出数据安全"
+              />
+            </label>
+            <label class="wide">
+              成功指标
+              <input
+                name="success_metrics"
+                placeholder="用逗号分隔，例如：线索数,转化率,复购率"
+              />
+            </label>
+            <button type="submit" class="primary-button">运行工作流</button>
+          </form>
+        </section>
+
+        <section class="panel output-panel">
+          <div class="panel-head">
+            <h2>运行结果</h2>
+            <span id="statusBadge" class="status-badge">等待执行</span>
+          </div>
+          <div id="emptyState" class="empty-state">
+            提交活动信息后，系统会生成多 Agent 协同的运营自动化方案。
+          </div>
+          <div id="resultContainer" class="result-container hidden">
+            <div class="recommendations">
+              <h3>最终建议</h3>
+              <ul id="recommendationList"></ul>
+            </div>
+            <div class="trace">
+              <h3>协作轨迹</h3>
+              <ul id="traceList"></ul>
+            </div>
+            <div class="json-block">
+              <h3>结构化输出</h3>
+              <pre id="resultJson"></pre>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="/assets/app.js"></script>
+  </body>
+</html>
